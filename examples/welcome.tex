@@ -1,0 +1,107 @@
+% Created with MwTex - https://github.com/ElieMweze/MwTex
+\documentclass[aspectratio=169]{beamer}
+
+\usetheme{Madrid}
+\setbeamertemplate{navigation symbols}{}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{listings}
+\lstset{basicstyle=\ttfamily\small,keywordstyle=\color{blue!70!black}\bfseries,commentstyle=\color{green!50!black},stringstyle=\color{red!60!black},showstringspaces=false,breaklines=true,frame=single,backgroundcolor=\color{gray!8}}
+
+\title{My Presentation}
+\subtitle{Made with MwTex}
+\author{Your Name}
+\institute{Your Institution}
+\date{\today}
+
+\begin{document}
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}{Outline}
+  \tableofcontents
+\end{frame}
+
+\section{Introduction}
+\begin{frame}
+  \sectionpage
+\end{frame}
+
+\begin{frame}{Welcome to MwTex}
+  MwTex edits \textbf{LaTeX Beamer} slides the way you edit \textit{PowerPoint}:
+
+  \begin{itemize}[<+->]
+    \item Click any text to edit it
+    \item Use the ribbon to insert blocks, equations, images and tables
+    \item Inline math works too: $e^{i\pi} + 1 = 0$
+    \item Save as a real \textcolor[HTML]{C0392B}{.tex} file
+  \end{itemize}
+\end{frame}
+\note{
+  Speaker notes are exported with \textbackslash{}note\{\}.
+}
+
+\begin{frame}{Mathematics}{Equations and blocks}
+  \begin{block}{Theorem (Pythagoras)}
+    For a right triangle with legs $a$, $b$ and hypotenuse $c$:
+  \end{block}
+
+  \begin{equation}
+    a^2 + b^2 = c^2
+  \end{equation}
+
+  \pause
+
+  \begin{exampleblock}{Example}
+    $3^2 + 4^2 = 9 + 16 = 25 = 5^2$
+  \end{exampleblock}
+\end{frame}
+
+\section{Layouts}
+\begin{frame}
+  \sectionpage
+\end{frame}
+
+\begin{frame}{Two columns}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \textbf{Left column}
+
+      \begin{enumerate}
+        \item Columns map to \texttt{\textbackslash{}begin\{columns\}}
+        \item Widths are adjustable
+      \end{enumerate}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{alertblock}{Remember}
+        Everything you see is saved as plain Beamer code.
+      \end{alertblock}
+    \end{column}
+  \end{columns}
+
+  \begin{center}
+    \begin{tabular}{|l|c|c|}
+      \hline
+      \textbf{Feature} & \textbf{PowerPoint} & \textbf{MwTex} \\
+      \hline
+      Easy editing & Yes & Yes \\
+      \hline
+      Beautiful math & No & Yes \\
+      \hline
+    \end{tabular}
+  \end{center}
+\end{frame}
+
+\begin{frame}[fragile]{Code}
+  \begin{lstlisting}[language=Python]
+def hello():
+    print("Hello, Beamer!")
+  \end{lstlisting}
+\end{frame}
+
+\end{document}

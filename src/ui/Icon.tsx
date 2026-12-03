@@ -1,0 +1,67 @@
+// Small stroke icon set (24x24), drawn for MwTex.
+const P: Record<string, string> = {
+  slide: 'M3 5h18v12H3zM8 21h8M12 17v4',
+  newslide: 'M3 5h14v10H3zM19 9v8M15 13h8',
+  copy: 'M8 8h12v12H8zM4 16V4h12',
+  trash: 'M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6',
+  undo: 'M9 14L4 9l5-5M4 9h10a6 6 0 010 12h-3',
+  redo: 'M15 14l5-5-5-5M20 9H10a6 6 0 000 12h3',
+  list: 'M9 6h12M9 12h12M9 18h12M4 6h.01M4 12h.01M4 18h.01',
+  olist: 'M10 6h11M10 12h11M10 18h11M4 4v4M3 8h2M3 14c0-1 2-2 2 0 0 1-2 2-2 4h2',
+  indent: 'M3 6h18M11 12h10M11 18h10M3 10l4 3-4 3',
+  outdent: 'M3 6h18M11 12h10M11 18h10M7 10l-4 3 4 3',
+  alignl: 'M3 6h18M3 10h12M3 14h18M3 18h12',
+  alignc: 'M3 6h18M6 10h12M3 14h18M6 18h12',
+  alignr: 'M3 6h18M9 10h12M3 14h18M9 18h12',
+  text: 'M5 5h14M12 5v14M9 19h6',
+  block: 'M3 4h18v16H3zM3 9h18',
+  alert: 'M12 3l10 18H2zM12 10v5M12 18h.01',
+  example: 'M3 4h18v16H3zM3 9h18M8 14l3 3 5-6',
+  sigma: 'M18 5H6l6 7-6 7h12',
+  fx: 'M9 19c2 0 2-3 3-7s1-7 3-7M8 10h7M14 14l5 5M19 14l-5 5',
+  image: 'M3 5h18v14H3zM3 16l5-5 4 4 3-3 6 6M15 9h.01',
+  table: 'M3 4h18v16H3zM3 10h18M3 15h18M9 4v16M15 4v16',
+  columns: 'M3 4h8v16H3zM13 4h8v16h-8z',
+  columns3: 'M2 4h6v16H2zM9 4h6v16H9zM16 4h6v16h-6z',
+  code: 'M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16',
+  pause: 'M8 5v14M16 5v14',
+  raw: 'M7 4c-2 0-3 1-3 3v3l-2 2 2 2v3c0 2 1 3 3 3M17 4c2 0 3 1 3 3v3l2 2-2 2v3c0 2-1 3-3 3',
+  play: 'M7 4l13 8-13 8z',
+  playcur: 'M3 5h12v10H3zM17 8l5 3-5 3z',
+  print: 'M6 9V3h12v6M6 18H3v-8h18v8h-3M6 14h12v7H6z',
+  open: 'M3 7V5h7l2 2h9v12H3zM3 7h18',
+  save: 'M5 3h12l4 4v14H3V3zM7 3v6h9V3M7 21v-7h10v7',
+  saveas: 'M5 3h12l4 4v6M3 3v18h8M7 3v6h9V3M16 15l4 4M14 21l-1-3 6-6 3 3-6 6z',
+  zip: 'M5 3h10l4 4v14H5zM10 3v2M10 7v2M10 11v2M8 15h4v4H8z',
+  cloud: 'M7 18a5 5 0 01-.5-10A7 7 0 0120 10a4 4 0 01-1 8zM12 12v7M9 15l3-3 3 3',
+  file: 'M6 3h9l5 5v13H6zM14 3v6h6',
+  plus: 'M12 5v14M5 12h14',
+  palette: 'M12 3a9 9 0 100 18c1 0 2-1 1-2-1-2 0-3 2-3h3a3 3 0 003-3c0-6-4-10-9-10zM7 11h.01M10 7h.01M15 7h.01',
+  info: 'M12 3a9 9 0 110 18 9 9 0 010-18zM12 11v6M12 7h.01',
+  eye: 'M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 9a3 3 0 110 6 3 3 0 010-6z',
+  notes: 'M4 4h16v12H8l-4 4zM8 8h8M8 12h5',
+  zoomin: 'M10 3a7 7 0 110 14 7 7 0 010-14zM21 21l-6-6M10 7v6M7 10h6',
+  zoomout: 'M10 3a7 7 0 110 14 7 7 0 010-14zM21 21l-6-6M7 10h6',
+  fit: 'M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5',
+  latex: 'M4 4h16v16H4zM8 9h3M8 9v6M14 9l3 6M17 9l-3 6',
+  gear: 'M12 9a3 3 0 110 6 3 3 0 010-6zM12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1',
+  reveal: 'M4 6h4M4 12h8M4 18h12M18 4v8M15 9l3 3 3-3',
+  section: 'M4 4h16v6H4zM4 14h10M4 18h7',
+  outline: 'M4 5h2M9 5h11M4 12h2M9 12h11M4 19h2M9 19h11',
+  title: 'M4 5h16v14H4zM8 10h8M9 14h6',
+  x: 'M6 6l12 12M18 6L6 18',
+  clear: 'M4 7V4h16v3M9 20h6M12 4v16M3 21L21 3',
+  sup: 'M4 18l6-8M4 10l6 8M15 4c0-1 3-2 3 0s-3 3-3 5h3',
+  sub: 'M4 14l6-8M4 6l6 8M15 15c0-1 3-2 3 0s-3 3-3 5h3',
+  link: 'M10 14a4 4 0 006 0l3-3a4 4 0 00-6-6l-1 1M14 10a4 4 0 00-6 0l-3 3a4 4 0 006 6l1-1',
+  help: 'M12 3a9 9 0 110 18 9 9 0 010-18zM9.5 9a2.5 2.5 0 115 0c0 2-2.5 2-2.5 4M12 17h.01',
+};
+
+export function Icon({ name, size = 18, className }: { name: string; size?: number; className?: string }) {
+  const d = P[name] ?? P.file;
+  return (
+    <svg className={`mw-icon ${className ?? ''}`} width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.7} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+      <path d={d} />
+    </svg>
+  );
+}

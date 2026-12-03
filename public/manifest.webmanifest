@@ -1,0 +1,10 @@
+{
+  "name": "MwTex",
+  "short_name": "MwTex",
+  "description": "Beamer presentations, as easy as PowerPoint",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f3f3f3",
+  "theme_color": "#1f3a93",
+  "icons": [{ "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}
