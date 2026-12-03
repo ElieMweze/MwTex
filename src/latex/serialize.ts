@@ -9,6 +9,18 @@ export const ASSET_PREFIX = '%%MWTEX-ASSET ';
 export interface SerializeOptions {
   /** embed image data after \end{document} so MwTex can reopen a single .tex file */
   embedAssets?: boolean;
+  /** compile-only: add \mwtexmark{i} so the PDF page of each slide can be found */
+  marks?: boolean;
+}
+
+/** Parse `\mwtexpage{slide}{page}` lines from a .aux file → slide index -> 1-based page. */
+export function parseSlidePages(aux: string): Map<number, number> {
+  const m = new Map<number, number>();
+  for (const x of aux.matchAll(/\\mwtexpage\{(\d+)\}\{(\d+)\}/g)) {
+    const s = Number(x[1]);
+    if (!m.has(s)) m.set(s, Number(x[2]));
+  }
+  return m;
 }
 
 export interface SerializeResult {
@@ -195,16 +207,26 @@ export function serializeSlide(s: Slide, deck: Deck): string {
 
 export function serializeDeck(deck: Deck, opts: SerializeOptions = {}): SerializeResult {
   const parts: string[] = [];
-  parts.push(serializePreamble(deck));
+  let pre = serializePreamble(deck);
+  if (opts.marks) {
+    // compile-only: record the PDF page of every slide in the .aux file
+    pre = pre.replace(
+      /^(\\documentclass.*)$/m,
+      '$1\n\\makeatletter\\def\\mwtexpage#1#2{}\\newcommand\\mwtexmark[1]{\\only<1>{\\protected@write\\@auxout{}{\\string\\mwtexpage{#1}{\\thepage}}}}\\makeatother',
+    );
+  }
+  parts.push(pre);
   parts.push('');
   parts.push('\\begin{document}');
   parts.push('');
   let text = parts.join('\n');
   const slideLines: number[] = [];
-  for (const s of deck.slides) {
+  deck.slides.forEach((s, i) => {
     slideLines.push(text.split('\n').length);
-    text += serializeSlide(s, deck) + '\n\n';
-  }
+    let st = serializeSlide(s, deck);
+    if (opts.marks) st = st.replace(/^(\\begin\{frame\}.*)$/m, `$1\n  \\mwtexmark{${i}}`);
+    text += st + '\n\n';
+  });
   text += '\\end{document}\n';
   if (opts.embedAssets) {
     const names = Object.keys(deck.assets).filter((n) => deck.assets[n]);

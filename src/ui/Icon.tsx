@@ -28,6 +28,7 @@ const P: Record<string, string> = {
   raw: 'M7 4c-2 0-3 1-3 3v3l-2 2 2 2v3c0 2 1 3 3 3M17 4c2 0 3 1 3 3v3l2 2-2 2v3c0 2-1 3-3 3',
   play: 'M7 4l13 8-13 8z',
   playcur: 'M3 5h12v10H3zM17 8l5 3-5 3z',
+  pdf: 'M6 3h9l5 5v13H6zM14 3v6h6M8.5 17v-4h1.5a1.2 1.2 0 010 2.4H8.5M13 13v4h1a2 2 0 000-4zM18 13h-2v4M16 15h1.6',
   print: 'M6 9V3h12v6M6 18H3v-8h18v8h-3M6 14h12v7H6z',
   open: 'M3 7V5h7l2 2h9v12H3zM3 7h18',
   save: 'M5 3h12l4 4v14H3V3zM7 3v6h9V3M7 21v-7h10v7',

@@ -3,6 +3,8 @@ import { parseTex } from './latex/parse';
 import { serializeDeck } from './latex/serialize';
 import { usedAssetNames } from './model/deck';
 import { getState, loadDeck, setState, toast } from './store';
+import { desktop } from './desktop';
+import { compileDeck, getCompileState } from './compile';
 
 const TEX_TYPES = [{ description: 'LaTeX Beamer presentation', accept: { 'application/x-tex': ['.tex'] } }];
 
@@ -16,9 +18,9 @@ export function confirmDiscard(): boolean {
   return !getState().dirty || window.confirm('You have unsaved changes. Discard them?');
 }
 
-export function openText(text: string, name: string, handle: FileSystemFileHandle | null = null) {
+export function openText(text: string, name: string, handle: FileSystemFileHandle | null = null, path: string | null = null) {
   const { deck, warnings } = parseTex(text);
-  loadDeck(deck, { name, handle });
+  loadDeck(deck, { name, handle, path });
   const missing = [...usedAssetNames(deck)].filter((n) => !deck.assets[n]);
   const msgs = [...warnings];
   if (missing.length) msgs.push(`${missing.length} image(s) are referenced but not embedded; select them to relink.`);
@@ -27,6 +29,11 @@ export function openText(text: string, name: string, handle: FileSystemFileHandl
 
 export async function openFile() {
   if (!confirmDiscard()) return;
+  if (desktop) {
+    const f = await desktop.openFile();
+    if (f) openText(f.text, f.name, null, f.path);
+    return;
+  }
   if (w.showOpenFilePicker) {
     try {
       const [handle] = await w.showOpenFilePicker({ types: TEX_TYPES, multiple: false });
@@ -72,6 +79,18 @@ export async function saveFile(saveAs = false) {
   await new Promise((r) => setTimeout(r, 0));
   const st = getState();
   const tex = texForSave();
+  if (desktop) {
+    try {
+      const r = await desktop.saveFile({ path: st.file.path ?? null, name: st.file.name, text: tex, saveAs });
+      if (r) {
+        setState({ file: { name: r.name, handle: null, path: r.path }, dirty: false });
+        toast(`Saved ${r.path}`);
+      }
+    } catch (e) {
+      toast(`Could not save: ${(e as Error).message}`);
+    }
+    return;
+  }
   let handle = saveAs ? null : st.file.handle;
   if (!handle && w.showSaveFilePicker) {
     try {
@@ -123,6 +142,12 @@ export function exportProject() {
     if (deck.assets[n]) files[`${base}/${n}`] = dataUrlToBytes(deck.assets[n]);
   }
   const zip = zipSync(files, { level: 6 });
+  if (desktop) {
+    void desktop.saveBinary({ defaultName: `${base}.zip`, data: zip, filters: [{ name: 'Zip archive', extensions: ['zip'] }] }).then((r) => {
+      if (r) toast(`Exported ${r.path}`);
+    });
+    return;
+  }
   download(new Blob([zip], { type: 'application/zip' }), `${base}.zip`);
   toast(`Exported ${base}.zip — compile ${base}.tex with pdflatex`);
 }
@@ -161,4 +186,28 @@ export function openInOverleaf() {
 export function downloadTexOnly() {
   const st = getState();
   download(new Blob([serializeDeck(st.deck).tex], { type: 'application/x-tex' }), st.file.name);
+}
+
+/** Desktop: compile with pdflatex (if needed) and save the PDF. */
+export async function exportPdf() {
+  if (!desktop) {
+    toast('Exporting the LaTeX PDF needs the MwTex desktop app (or use Compile on Overleaf).');
+    return;
+  }
+  (document.activeElement as HTMLElement | null)?.blur?.();
+  await new Promise((r) => setTimeout(r, 0));
+  let c = getCompileState();
+  if (!c.pdf || c.stale || c.status === 'error') {
+    toast('Compiling PDF…');
+    await compileDeck(getState().deck);
+    c = getCompileState();
+  }
+  if (c.status !== 'ok' || !c.pdf) {
+    toast('LaTeX could not build the PDF. Open the PDF panel to see the errors.');
+    setState({ showPdf: true, showCode: false });
+    return;
+  }
+  const base = getState().file.name.replace(/\.tex$/, '');
+  const r = await desktop.saveBinary({ defaultName: `${base}.pdf`, data: c.pdf, filters: [{ name: 'PDF', extensions: ['pdf'] }] });
+  if (r) toast(`Saved ${r.path}`);
 }

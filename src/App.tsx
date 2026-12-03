@@ -4,6 +4,9 @@ import { SlidePanel } from './ui/SlidePanel';
 import { Workspace } from './ui/Workspace';
 import { PropertiesPanel } from './ui/PropertiesPanel';
 import { CodePanel } from './ui/CodePanel';
+import { PdfPanel } from './ui/PdfPanel';
+import { desktop, isDesktop } from './desktop';
+import { compileDeck, markStale } from './compile';
 import { Presenter } from './ui/Presenter';
 import { Backstage } from './ui/Backstage';
 import { PreambleDialog, PropertiesDialog } from './ui/Dialogs';
@@ -22,6 +25,8 @@ function isTyping(): boolean {
 
 export default function App() {
   const showCode = useApp((s) => s.showCode);
+  const showPdf = useApp((s) => s.showPdf);
+  const deckObj = useApp((s) => s.deck);
   const presenting = useApp((s) => s.presenting);
   const toastMsg = useApp((s) => s.toast);
   const file = useApp((s) => s.file);
@@ -44,6 +49,22 @@ export default function App() {
       window.removeEventListener('mwtex:props', p);
       window.removeEventListener('mwtex:preamble', q);
     };
+  }, []);
+
+  useEffect(() => {
+    markStale();
+  }, [deckObj]);
+
+  // desktop: open a .tex given on the command line / from the file manager
+  useEffect(() => {
+    if (!desktop) return;
+    desktop.initialFile().then((f) => {
+      if (f && !f.error) openText(f.text, f.name, null, f.path);
+      else if (f?.error) setState({ toast: `Could not open file: ${f.error}` });
+    });
+    desktop.onOpenRequest((f) => {
+      if (!getState().dirty || window.confirm('Discard unsaved changes and open this file?')) openText(f.text, f.name, null, f.path);
+    });
   }, []);
 
   useEffect(() => {
@@ -75,6 +96,11 @@ export default function App() {
       } else if (mod && e.key === 'Enter') {
         e.preventDefault();
         addSlide('frame');
+      } else if (e.key === 'F7') {
+        e.preventDefault();
+        (document.activeElement as HTMLElement | null)?.blur?.();
+        setState({ showPdf: true, showCode: false });
+        if (isDesktop) window.setTimeout(() => void compileDeck(getState().deck), 0);
       } else if (e.key === 'F5') {
         e.preventDefault();
         setState({ presenting: { from: e.shiftKey ? getState().current : 0 } });
@@ -153,6 +179,9 @@ export default function App() {
           {dirty && <span className="tb-dirty" title="Unsaved changes">●</span>}
         </div>
         <div className="tb-right">
+          <button className="tb-pdf" onClick={() => setState({ showPdf: !getState().showPdf, showCode: false })} title="Show the compiled PDF (F7)">
+            <Icon name="pdf" size={14} /> PDF
+          </button>
           <button className="tb-present" onClick={() => setState({ presenting: { from: getState().current } })} title="Present from current slide (Shift+F5)">
             <Icon name="play" size={14} /> Present
           </button>
@@ -162,7 +191,7 @@ export default function App() {
       <main className="main">
         <SlidePanel />
         <Workspace />
-        {showCode ? <CodePanel /> : <PropertiesPanel />}
+        {showPdf ? <PdfPanel /> : showCode ? <CodePanel /> : <PropertiesPanel />}
       </main>
       <footer className="statusbar">
         <span>
@@ -170,7 +199,8 @@ export default function App() {
         </span>
         <span>Theme: {theme}</span>
         <span className="sb-spacer" />
-        <button onClick={() => setState({ showCode: !showCode })}>{showCode ? 'Hide LaTeX' : 'Show LaTeX'}</button>
+        <button onClick={() => setState({ showPdf: !showPdf, showCode: false })}>{showPdf ? 'Hide PDF' : 'PDF preview'}</button>
+        <button onClick={() => setState({ showCode: !showCode, showPdf: false })}>{showCode ? 'Hide LaTeX' : 'Show LaTeX'}</button>
         <button onClick={() => setState({ showNotes: !getState().showNotes })}>Notes</button>
       </footer>
       {backstage && <Backstage onClose={() => setBackstage(false)} />}

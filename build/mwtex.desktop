@@ -1,0 +1,15 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=MwTex
+GenericName=Beamer Presentation Editor
+Comment=Create LaTeX Beamer presentations (.tex) as easily as in PowerPoint
+Exec=mwtex %f
+TryExec=mwtex
+Icon=mwtex
+Terminal=false
+Categories=Office;Presentation;
+MimeType=text/x-tex;
+Keywords=LaTeX;Beamer;TeX;slides;presentation;PDF;
+StartupNotify=true
+StartupWMClass=MwTex

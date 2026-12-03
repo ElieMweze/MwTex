@@ -1,1 +1,55 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="12" fill="#1f3a93"/><rect x="10" y="14" width="44" height="30" rx="3" fill="#fff"/><rect x="10" y="14" width="44" height="8" rx="3" fill="#f2a900"/><text x="32" y="40" font-family="Georgia,serif" font-size="14" font-weight="bold" text-anchor="middle" fill="#1f3a93">Mw</text><rect x="30" y="44" width="4" height="8" fill="#fff"/><rect x="22" y="52" width="20" height="3" rx="1.5" fill="#fff"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2f56c8"/>
+      <stop offset="1" stop-color="#16296e"/>
+    </linearGradient>
+    <linearGradient id="bar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#f7b500"/>
+      <stop offset="1" stop-color="#f29100"/>
+    </linearGradient>
+    <radialGradient id="ball" cx="0.35" cy="0.35" r="0.75">
+      <stop offset="0" stop-color="#8fa6ff"/>
+      <stop offset="0.45" stop-color="#3347c4"/>
+      <stop offset="1" stop-color="#16296e"/>
+    </radialGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#000" flood-opacity="0.35"/>
+    </filter>
+  </defs>
+
+  <!-- rounded square background -->
+  <rect x="16" y="16" width="480" height="480" rx="108" fill="url(#bg)"/>
+  <path d="M16 200 Q256 120 496 190 L496 124 Q496 16 388 16 L124 16 Q16 16 16 124 Z" fill="#ffffff" opacity="0.07"/>
+
+  <!-- easel legs -->
+  <g stroke="#f2a900" stroke-width="22" stroke-linecap="round">
+    <line x1="256" y1="372" x2="256" y2="444"/>
+    <line x1="196" y1="372" x2="150" y2="448"/>
+    <line x1="316" y1="372" x2="362" y2="448"/>
+  </g>
+
+  <!-- the slide -->
+  <g filter="url(#shadow)">
+    <rect x="70" y="92" width="372" height="282" rx="18" fill="#ffffff"/>
+  </g>
+  <clipPath id="slideclip"><rect x="70" y="92" width="372" height="282" rx="18"/></clipPath>
+  <g clip-path="url(#slideclip)">
+    <!-- beamer frame title bar -->
+    <rect x="70" y="92" width="372" height="62" fill="url(#bar)"/>
+    <rect x="96" y="114" width="150" height="18" rx="9" fill="#ffffff" opacity="0.9"/>
+    <!-- footline -->
+    <rect x="70" y="354" width="124" height="20" fill="#16296e"/>
+    <rect x="194" y="354" width="124" height="20" fill="#22398f"/>
+    <rect x="318" y="354" width="124" height="20" fill="#2f56c8"/>
+  </g>
+
+  <!-- "Mw" in a LaTeX-like serif -->
+  <text x="256" y="333" text-anchor="middle" font-family="'Latin Modern Roman','CMU Serif','DejaVu Serif',Georgia,serif" font-size="136" font-weight="700" fill="#1a2f80" letter-spacing="-4">Mw</text>
+
+  <!-- beamer ball bullet + sigma badge -->
+  <circle cx="106" cy="187" r="13" fill="url(#ball)"/>
+  <rect x="128" y="181" width="70" height="12" rx="6" fill="#c9d2f2"/>
+  <circle cx="392" cy="187" r="24" fill="#16296e"/>
+  <text x="392" y="199" text-anchor="middle" font-family="'Latin Modern Roman','DejaVu Serif',Georgia,serif" font-size="34" font-weight="700" fill="#f7b500">Σ</text>
+</svg>

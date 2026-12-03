@@ -19,7 +19,8 @@ import { COLOR_THEMES, FONT_THEMES, THEMES, getPalette, getTheme } from '../them
 import { findBlock, newBlock, newColumn } from '../model/deck';
 import type { AspectRatio, Block } from '../model/types';
 import { pickImage } from './imagePick';
-import { exportProject, openFile, openInOverleaf, saveFile } from '../fileio';
+import { exportPdf, exportProject, openFile, openInOverleaf, saveFile } from '../fileio';
+import { isDesktop } from '../desktop';
 import { printDeck } from './PrintView';
 
 type Tab = 'home' | 'insert' | 'design' | 'animations' | 'show' | 'view';
@@ -216,6 +217,7 @@ export function Ribbon({ onFile }: { onFile: () => void }) {
   const canUndo = useApp((s) => s.canUndo);
   const canRedo = useApp((s) => s.canRedo);
   const showCode = useApp((s) => s.showCode);
+  const showPdf = useApp((s) => s.showPdf);
   const showNotes = useApp((s) => s.showNotes);
   const sel = useApp((s) => (s.selectedBlock ? findBlock(s.deck.slides[s.current]?.blocks ?? [], s.selectedBlock) : null));
   const current = useApp((s) => s.current);
@@ -474,7 +476,9 @@ export function Ribbon({ onFile }: { onFile: () => void }) {
               <Btn big icon="playcur" label="From Current" title="Shift+F5" onClick={() => setState({ presenting: { from: current } })} keepFocus={false} />
             </Group>
             <Group label="Output">
-              <Btn big icon="print" label="Print / PDF" onClick={printDeck} keepFocus={false} />
+              <Btn big icon="pdf" label="PDF preview" title="Compile and show the real Beamer PDF (F7)" active={showPdf} onClick={() => setState({ showPdf: !showPdf, showCode: false })} keepFocus={false} />
+              {isDesktop && <Btn big icon="save" label="Export PDF" onClick={() => void exportPdf()} keepFocus={false} />}
+              <Btn big icon="print" label="Print" onClick={printDeck} keepFocus={false} />
               <Btn big icon="cloud" label="Compile on Overleaf" onClick={openInOverleaf} keepFocus={false} />
               <Btn big icon="zip" label="Export project" onClick={exportProject} keepFocus={false} />
             </Group>
@@ -483,7 +487,8 @@ export function Ribbon({ onFile }: { onFile: () => void }) {
         {tab === 'view' && (
           <>
             <Group label="Show">
-              <Btn big icon="latex" label="LaTeX code" active={showCode} onClick={() => setState({ showCode: !showCode })} />
+              <Btn big icon="pdf" label="PDF preview" active={showPdf} onClick={() => setState({ showPdf: !showPdf, showCode: false })} />
+              <Btn big icon="latex" label="LaTeX code" active={showCode} onClick={() => setState({ showCode: !showCode, showPdf: false })} />
               <Btn big icon="notes" label="Notes" active={showNotes} onClick={() => setState({ showNotes: !showNotes })} />
             </Group>
             <Group label="Zoom">

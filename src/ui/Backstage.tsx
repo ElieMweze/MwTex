@@ -1,5 +1,6 @@
 import { Icon } from './Icon';
-import { confirmDiscard, exportProject, openFile, openInOverleaf, saveFile, downloadTexOnly } from '../fileio';
+import { confirmDiscard, exportPdf, exportProject, openFile, openInOverleaf, saveFile, downloadTexOnly } from '../fileio';
+import { isDesktop } from '../desktop';
 import { newDocument, useApp } from '../store';
 import { printDeck } from './PrintView';
 
@@ -19,6 +20,7 @@ export function Backstage({ onClose }: { onClose: () => void }) {
     { icon: 'saveas', label: 'Save As…', desc: 'Save a copy under a new name', fn: () => saveFile(true) },
     { icon: 'latex', label: 'Download clean .tex', desc: 'The .tex without embedded image data', fn: downloadTexOnly },
     { icon: 'zip', label: 'Export project (.zip)', desc: '.tex + images folder, ready for pdflatex', fn: exportProject },
+    ...(isDesktop ? [{ icon: 'pdf', label: 'Export PDF', desc: 'Compile with your local LaTeX and save the PDF', fn: () => void exportPdf() }] : []),
     { icon: 'cloud', label: 'Compile on Overleaf', desc: 'Opens the project in Overleaf to build the PDF', fn: openInOverleaf },
     { icon: 'print', label: 'Print / Save as PDF', desc: 'Print the slides from the browser', fn: printDeck },
   ];

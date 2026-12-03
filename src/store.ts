@@ -5,6 +5,8 @@ import { blankDeck, cloneBlock, cloneSlide, findBlockContainer, findColumn, newB
 export interface FileInfo {
   name: string;
   handle: FileSystemFileHandle | null;
+  /** absolute path on disk (desktop app) */
+  path?: string | null;
 }
 
 export interface AppState {
@@ -16,6 +18,8 @@ export interface AppState {
   canUndo: boolean;
   canRedo: boolean;
   showCode: boolean;
+  showPdf: boolean;
+  autoCompile: boolean;
   showNotes: boolean;
   presenting: { from: number } | null;
   toast: string | null;
@@ -46,6 +50,8 @@ let state: AppState = {
   canUndo: false,
   canRedo: false,
   showCode: false,
+  showPdf: false,
+  autoCompile: true,
   showNotes: true,
   presenting: null,
   toast: null,
